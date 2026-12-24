@@ -67,9 +67,9 @@ CREATE TABLE IF NOT EXISTS score (
     updated_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (id),
     UNIQUE KEY uk_score_student_subject_date (student_id, subject_id, exam_date),
-    KEY idx_score_student (student_id),
-    KEY idx_score_subject (subject_id),
-    KEY idx_score_status (status),
+    KEY idx_score_student_status (student_id, status),
+    KEY idx_score_subject_status (subject_id, status),
+    KEY idx_score_exam_date (exam_date),
     CONSTRAINT fk_score_student FOREIGN KEY (student_id) REFERENCES `user` (id)
         ON UPDATE CASCADE ON DELETE CASCADE,
     CONSTRAINT fk_score_subject FOREIGN KEY (subject_id) REFERENCES subject (id)
@@ -99,8 +99,7 @@ CREATE TABLE IF NOT EXISTS score_audit (
     created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
     PRIMARY KEY (id),
     KEY idx_audit_score (score_id),
-    KEY idx_audit_operator (operator_id),
-    KEY idx_audit_created (created_at),
+    KEY idx_audit_operator_time (operator_id, created_at),
     CONSTRAINT chk_audit_action CHECK (action IN ('CREATE', 'UPDATE', 'VOID', 'RESTORE'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='成绩操作审计表';
 
