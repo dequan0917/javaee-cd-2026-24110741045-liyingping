@@ -90,7 +90,7 @@ score-management-cd/
 │   ├── 测试/缺陷登记与回归记录.md  BUG-001~006 与 R1~R3 回归
 │   ├── 部署说明.md               环境、建库、配置、构建、独立 Tomcat、验证、FAQ
 │   ├── 工程总结报告.md            落地对照、质量数据、不足与改进
-│   └── 答辩/                     答辩提纲、演示脚本、AI 使用说明
+│   └── 答辩/                     答辩提纲、演示脚本、AI 使用说明、答辩演示 PPTX
 ├── src/
 │   ├── main/java/com/score/
 │   │   ├── filter/               EncodingFilter、CsrfFilter、AuthFilter
@@ -136,4 +136,4 @@ mvn clean test        # 20 个 JUnit 用例（ScoreServiceTest 13、PasswordUtil
 - 测试：[测试用例集](docs/测试/测试用例集.md) · [测试报告](docs/测试/测试报告.md) · [缺陷与回归](docs/测试/缺陷登记与回归记录.md)
 - 部署：[docs/部署说明.md](docs/部署说明.md)
 - 总结：[docs/工程总结报告.md](docs/工程总结报告.md)
-- 答辩：[答辩提纲](docs/答辩/答辩提纲.md) · [演示脚本](docs/答辩/演示脚本.md) · [AI 使用说明](docs/答辩/AI使用说明.md)
+- 答辩：[答辩提纲](docs/答辩/答辩提纲.md) · [演示脚本](docs/答辩/演示脚本.md) · [AI 使用说明](docs/答辩/AI使用说明.md) · [答辩演示 PPTX](docs/答辩/班级学生成绩管理系统-课程设计答辩-李应平.pptx)
