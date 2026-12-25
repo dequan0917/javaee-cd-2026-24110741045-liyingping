@@ -6,7 +6,7 @@
 | --- | --- |
 | 题目 | 班级学生成绩管理系统（课程设计版） |
 | 抽题编号 | 课程统一选题“班级学生成绩管理系统”（未另发抽签号，以课程登记为准） |
-| 仓库 | `https://github.com/dequan0917/javaee-cd-2026-24110741045-liyingpingl` |
+| 仓库 | `https://github.com/dequan0917/javaee-cd-2026-24110741045-liyingping` |
 | 版本 | v1.0（答辩版） |
 
 ## 功能简介
