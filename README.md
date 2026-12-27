@@ -44,7 +44,7 @@ mysql -uroot -p --default-character-set=utf8mb4 < db/score_management_cd.sql
 
 复制 `src/main/resources/db.properties.example` 为同目录 `db.properties` 并填写本机账号口令（`db.properties` 已 gitignore，不会提交）；也可用环境变量 `DB_URL`、`DB_USERNAME`、`DB_PASSWORD` 覆盖。
 
-### 3. 构建（自动执行 20 个单元测试）
+### 3. 构建（自动执行 45 个单元测试）
 
 ```bash
 mvn clean package
@@ -85,8 +85,9 @@ score-management-cd/
 │   ├── 设计/架构设计说明书.md      分层图/模块图/部署图/关键设计/ADR-001~006
 │   ├── 设计/数据库设计说明书.md    E-R 图、表结构、索引与查询匹配、扩展说明
 │   ├── 设计/接口清单.md           Servlet 端点、参数规则、错误码与业务规则
-│   ├── 测试/测试用例集.md          UT-01~20、T01~T56、人工补测
-│   ├── 测试/测试报告.md           20 单元 + 58 集成检查点结果与关键数值
+│   ├── 测试/测试用例集.md          UT-01~45、T01~T56、人工补测
+│   ├── 测试/测试报告.md           45 单元 + 58 集成检查点结果与关键数值
+│   ├── 测试/评审意见整改说明.md   按接口清单补 Service 单测、事务回滚单测的整改记录
 │   ├── 测试/缺陷登记与回归记录.md  BUG-001~006 与 R1~R3 回归
 │   ├── 部署说明.md               环境、建库、配置、构建、独立 Tomcat、验证、FAQ
 │   ├── 工程总结报告.md            落地对照、质量数据、不足与改进
@@ -105,7 +106,7 @@ score-management-cd/
 │   │   ├── WEB-INF/web.xml       过滤器顺序、Servlet 映射、错误页、会话超时
 │   │   ├── WEB-INF/views/        login.jsp、error.jsp、teacher/(index,audit).jsp、student/index.jsp
 │   │   └── css/style.css
-│   └── test/java/com/score/      ScoreServiceTest、PasswordUtilTest、CsvUtilTest
+│   └── test/java/com/score/      ScoreServiceTest、AuthServiceTest、ScoreServiceEndpointTest、ScoreServiceTransactionTest、PasswordUtilTest、CsvUtilTest
 ```
 
 ## 分支模型、提交规范与里程碑
@@ -118,7 +119,7 @@ score-management-cd/
 ## 测试
 
 ```bash
-mvn clean test        # 20 个 JUnit 用例（ScoreServiceTest 13、PasswordUtilTest 4、CsvUtilTest 3）
+mvn clean test        # 45 个 JUnit 用例（ScoreServiceTest 13、AuthServiceTest 7、ScoreServiceEndpointTest 12、ScoreServiceTransactionTest 6、PasswordUtilTest 4、CsvUtilTest 3）
 ```
 
 集成验收：在已部署环境运行验收脚本（58 个检查点，覆盖认证锁定、越权、CSRF、增改作废恢复与审计、事务回滚、统计排名数值、CSV、分页筛选、错误页），最近一次结果 `TOTAL PASS=58 FAIL=0`，详见 `docs/测试/测试报告.md`。

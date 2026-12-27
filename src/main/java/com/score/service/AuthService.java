@@ -31,7 +31,28 @@ public class AuthService {
     /** 锁定时长（分钟） */
     public static final int LOCK_MINUTES = 10;
 
-    private final UserDao userDao = new UserDao();
+    private final UserDao userDao;
+    private final ConnectionProvider connectionProvider;
+
+    /**
+     * 生产构造：使用真实 UserDao 与 DBUtil 连接。
+     */
+    public AuthService() {
+        this(new UserDao(), new ConnectionProvider() {
+            @Override
+            public Connection getConnection() throws SQLException {
+                return DBUtil.getConnection();
+            }
+        });
+    }
+
+    /**
+     * 供单元测试注入替身。
+     */
+    AuthService(UserDao userDao, ConnectionProvider connectionProvider) {
+        this.userDao = userDao;
+        this.connectionProvider = connectionProvider;
+    }
 
     /**
      * 执行登录。
@@ -43,7 +64,7 @@ public class AuthService {
      * @throws SQLException      数据库访问异常
      */
     public User login(String username, String password) throws SQLException {
-        try (Connection conn = DBUtil.getConnection()) {
+        try (Connection conn = connectionProvider.getConnection()) {
             User user = userDao.findByUsername(conn, username);
             if (user == null) {
                 throw new BusinessException("账号或密码错误，请重新输入。");
