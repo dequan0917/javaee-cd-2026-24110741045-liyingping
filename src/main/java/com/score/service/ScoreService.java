@@ -61,10 +61,35 @@ public class ScoreService {
 
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ISO_LOCAL_DATE;
 
-    private final ScoreDao scoreDao = new ScoreDao();
-    private final SubjectDao subjectDao = new SubjectDao();
-    private final UserDao userDao = new UserDao();
-    private final ScoreAuditDao auditDao = new ScoreAuditDao();
+    private final ScoreDao scoreDao;
+    private final SubjectDao subjectDao;
+    private final UserDao userDao;
+    private final ScoreAuditDao auditDao;
+    private final ConnectionProvider connectionProvider;
+
+    /**
+     * 生产构造：使用真实 DAO 与 DBUtil 连接。
+     */
+    public ScoreService() {
+        this(new ScoreDao(), new SubjectDao(), new UserDao(), new ScoreAuditDao(), new ConnectionProvider() {
+            @Override
+            public Connection getConnection() throws SQLException {
+                return DBUtil.getConnection();
+            }
+        });
+    }
+
+    /**
+     * 供单元测试注入替身（依赖注入，避免测试依赖真实 MySQL）。
+     */
+    ScoreService(ScoreDao scoreDao, SubjectDao subjectDao, UserDao userDao,
+                 ScoreAuditDao auditDao, ConnectionProvider connectionProvider) {
+        this.scoreDao = scoreDao;
+        this.subjectDao = subjectDao;
+        this.userDao = userDao;
+        this.auditDao = auditDao;
+        this.connectionProvider = connectionProvider;
+    }
 
     // ==================================================================
     // 一、查询
@@ -722,13 +747,13 @@ public class ScoreService {
     }
 
     private <T> T withConnection(ConnectionWork<T> work) throws SQLException {
-        try (Connection conn = DBUtil.getConnection()) {
+        try (Connection conn = connectionProvider.getConnection()) {
             return work.run(conn);
         }
     }
 
     private <T> T inTransaction(ConnectionWork<T> work) throws SQLException {
-        try (Connection conn = DBUtil.getConnection()) {
+        try (Connection conn = connectionProvider.getConnection()) {
             conn.setAutoCommit(false);
             try {
                 T result = work.run(conn);
